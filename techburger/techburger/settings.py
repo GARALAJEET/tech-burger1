@@ -126,5 +126,7 @@ AUTH_USER_MODEL = 'restaurant.CustomUser'
 import os
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-LOGIN_REDIRECT_URL = 'dashboard' # We will create this URL later
+# LOGIN_REDIRECT_URL = 'login' # We will create this URL later
+LOGIN_REDIRECT_URL = '/dashboard/'
 LOGOUT_REDIRECT_URL = 'home' # We will create this URL later
+# http://127.0.0.1:8000/accounts/login/?next=/cart/add/5/

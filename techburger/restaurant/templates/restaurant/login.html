@@ -1,0 +1,27 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <div style="max-width: 500px; margin: auto;">
+        
+        <!-- This is the new error message block -->
+        {% if form.non_field_errors %}
+            <div style="padding: 1rem; margin-bottom: 1rem; border: 1px solid #dc3545; color: #dc3545; background-color: #f8d7da; border-radius: 5px;">
+                {% for error in form.non_field_errors %}
+                    <p style="margin: 0;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <h2>Login</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-blue" style="width:100%;">Login</button>
+        </form>
+        <p style="text-align: center; margin-top: 1rem;">
+            Don't have a customer account? <a href="{% url 'customer_signup' %}">Sign up here!</a>
+        </p>
+    </div>
+{% endblock %}

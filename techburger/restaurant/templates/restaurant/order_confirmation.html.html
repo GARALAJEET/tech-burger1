@@ -1,0 +1,9 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Order Confirmed!{% endblock %}
+{% block content %}
+    <div style="text-align: center;">
+        <h1>Order Confirmed!</h1>
+        <p>Thank you for your order. Your order number is #{{ order.id }}.</p>
+        <a href="{% url 'burger_menu' %}" class="btn btn-red">Back to Menu</a>
+    </div>
+{% endblock %}

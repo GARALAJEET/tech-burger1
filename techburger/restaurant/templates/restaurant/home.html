@@ -1,0 +1,12 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Welcome to Tech Burger{% endblock %}
+{% block content %}
+    <div style="text-align: center; padding: 4rem 0;">
+        <h1>Welcome to Tech Burger</h1>
+        <p style="font-size: 1.2rem; color: #6c757d;">The smartest way to manage your restaurant and order delicious food.</p>
+        <a href="{% url 'burger_menu' %}" class="btn btn-red" style="padding: 1rem 2rem; font-size: 1.1rem; margin-top: 1rem;">Order Now!</a>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">
+            Are you a manager? <a href="{% url 'login' %}">Login here</a> or <a href="{% url 'manager_signup' %}">Sign up</a>.
+        </p>
+    </div>
+{% endblock %}

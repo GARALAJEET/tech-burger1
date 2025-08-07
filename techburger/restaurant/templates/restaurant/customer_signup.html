@@ -1,0 +1,12 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Customer Signup{% endblock %}
+{% block content %}
+    <div style="max-width: 500px; margin: auto;">
+        <h2>Create a Customer Account</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-green" style="width:100%;">Sign Up</button>
+        </form>
+    </div>
+{% endblock %}

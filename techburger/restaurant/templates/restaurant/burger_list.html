@@ -1,0 +1,28 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Manage Burgers{% endblock %}
+{% block content %}
+    <h1>Manage Burgers</h1>
+    <a href="{% url 'burger_create' %}" class="btn btn-green">Add New Burger</a>
+    <hr>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Name</th>
+                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Price</th>
+                <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for burger in burgers %}
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px;">{{ burger.name }}</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">${{ burger.price }}</td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <a href="{% url 'burger_update' burger.pk %}" class="btn btn-blue">Edit</a>
+                    <a href="{% url 'burger_delete' burger.pk %}" class="btn btn-red">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

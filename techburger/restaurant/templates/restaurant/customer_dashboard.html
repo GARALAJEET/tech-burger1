@@ -1,0 +1,7 @@
+{% extends 'restaurant/base.html' %}
+{% block title %}Welcome!{% endblock %}
+{% block content %}
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p>Ready to order? Check out our delicious menu!</p>
+    <a href="{% url 'burger_menu' %}" class="btn btn-red">View Today's Menu</a>
+{% endblock %}
